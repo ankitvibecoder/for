@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - E-Commerce Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo">NEXUS<span class="dot">.</span></a>
+            <div class="location-picker">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <span class="sub-text">Deliver to</span>
+                    <span class="main-text">New York 10001</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-center">
+            <div class="search-dropdown">
+                All <i class="fa-solid fa-caret-down"></i>
+            </div>
+            <input type="text" id="searchInput" placeholder="Search Nexus.com, electronics, fashion & more...">
+            <button class="search-btn" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-item lang">
+                <i class="fa-solid fa-globe"></i> EN
+            </div>
+            <div class="nav-item account" id="accountBtn">
+                <span class="sub-text">Hello, Sign in</span>
+                <span class="main-text">Account & Lists</span>
+            </div>
+            <div class="nav-item orders">
+                <span class="sub-text">Returns</span>
+                <span class="main-text">& Orders</span>
+            </div>
+            <div class="nav-item cart" id="cartBtn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+                <span class="cart-text">Cart</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Navbar -->
+    <nav class="sub-navbar">
+        <ul class="sub-nav-links">
+            <li><a href="#" id="allMenu"><i class="fa-solid fa-bars"></i> All</a></li>
+            <li><a href="#" class="cat-filter" data-category="all">Today's Deals</a></li>
+            <li><a href="#" class="cat-filter" data-category="electronics">Electronics</a></li>
+            <li><a href="#" class="cat-filter" data-category="fashion">Fashion</a></li>
+            <li><a href="#" class="cat-filter" data-category="home">Home & Kitchen</a></li>
+            <li><a href="#" class="cat-filter" data-category="beauty">Beauty & Care</a></li>
+            <li><a href="#">Registry</a></li>
+            <li><a href="#">Gift Cards</a></li>
+            <li><a href="#">Sell</a></li>
+        </ul>
+        <div class="sub-nav-right">
+            <span>⚡ Mega Savings Live Now</span>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+        <!-- Hero Banner Carousel -->
+        <section class="hero-section">
+            <div class="hero-slide active" style="background: linear-gradient(90deg, #131921 0%, #232f3e 100%);">
+                <div class="hero-content">
+                    <span class="badge">SEASON FINALE SALE</span>
+                    <h1>Up to 70% Off Electronics & Gadgets</h1>
+                    <p>Upgrade your setup with next-gen processors, displays, and smart peripherals.</p>
+                    <button class="hero-btn" onclick="scrollToProducts()">Shop Now</button>
+                </div>
+                <div class="hero-img">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Category Cards -->
+        <section class="category-grid">
+            <div class="cat-card" onclick="filterCategory('electronics')">
+                <h3>Top Electronics</h3>
+                <div class="img-placeholder"><i class="fa-solid fa-headphones"></i></div>
+                <a href="#">See more</a>
+            </div>
+            <div class="cat-card" onclick="filterCategory('fashion')">
+                <h3>Apparel & Fashion</h3>
+                <div class="img-placeholder"><i class="fa-solid fa-shirt"></i></div>
+                <a href="#">Discover trends</a>
+            </div>
+            <div class="cat-card" onclick="filterCategory('home')">
+                <h3>Home Refresh</h3>
+                <div class="img-placeholder"><i class="fa-solid fa-couch"></i></div>
+                <a href="#">Shop kitchen & home</a>
+            </div>
+            <div class="cat-card" onclick="filterCategory('beauty')">
+                <h3>Beauty & Personal Care</h3>
+                <div class="img-placeholder"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                <a href="#">Explore products</a>
+            </div>
+        </section>
+
+        <!-- Product Catalog -->
+        <section class="products-section" id="productsSection">
+            <div class="section-header">
+                <h2>Trending Products</h2>
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-category="all">All</button>
+                    <button class="tab-btn" data-category="electronics">Electronics</button>
+                    <button class="tab-btn" data-category="fashion">Fashion</button>
+                    <button class="tab-btn" data-category="home">Home</button>
+                </div>
+            </div>
+            
+            <div class="product-grid" id="productGrid">
+                <!-- Dynamic Products Injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Slide-over Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</h3>
+            <button class="close-drawer" id="closeDrawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- Cart items dynamically inserted -->
+            <p class="empty-cart-msg">Your Nexus Cart is empty.</p>
+        </div>
+        <div class="drawer-footer">
+            <div class="subtotal-row">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#" class="back-to-top">Back to top</a>
+        <div class="footer-links">
+            <div class="col">
+                <h4>Get to Know Us</h4>
+                <a href="#">Careers</a>
+                <a href="#">About Nexus</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="col">
+                <h4>Make Money with Us</h4>
+                <a href="#">Sell products on Nexus</a>
+                <a href="#">Protect & Build Your Brand</a>
+                <a href="#">Advertise Your Products</a>
+            </div>
+            <div class="col">
+                <h4>Nexus Payment Products</h4>
+                <a href="#">Nexus Rewards Visa</a>
+                <a href="#">Reload Your Balance</a>
+                <a href="#">Currency Converter</a>
+            </div>
+            <div class="col">
+                <h4>Let Us Help You</h4>
+                <a href="#">Nexus COVID-19 & </a>
+                <a href="#">Your Account</a>
+                <a href="#">Shipping Rates & Policies</a>
+                <a href="#">Returns & Replacements</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="logo">NEXUS<span class="dot">.</span></div>
+            <p>&copy; 2026, Nexus.com, Inc. or its affiliates. Simulated E-Commerce Engine by F.R.I.D.A.Y.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
